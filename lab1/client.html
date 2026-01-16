@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twidder</title>
+  <link href="client.css" type="text/css" rel="stylesheet">
+  <script src="serverstub.js" type="text/javascript"></script>
+  <script src="client.js" type="text/javascript"></script>
+</head>
+
+<body>
+
+
+  <div id="view-container"></div>
+
+
+  <script id="welcome-view" type="text/view">
+    <!-- STEP 1 -->
+  <div class="welcome-container">
+
+    <!-- Left Side: Logo -->
+    <div class="logo-section">
+      <!-- Fixed the syntax error here (added closing >) -->
+      <img src="wimage.png" alt="Twidder Logo">
+    </div>
+
+    <!-- Right Side: Forms -->
+    <div class="forms-section">
+
+      <!-- Login (Top) -->
+      <div class="form-box login-box">
+        <h3>Sign In</h3>
+        <form id="login-form" onsubmit="return handleLogin(event)">
+          <div class="input-group">
+            <label>Email:</label>
+            <input type="email" name="email" required>
+          </div>
+          <div class="input-group">
+            <label>Password:</label>
+            <input type="password" name="password" required>
+          </div>
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <!-- Signup (Bottom) -->
+      <div class="form-box signup-box">
+        <h3>Sign Up</h3>
+        <form id="signup-form" onsubmit="return handleSignup(event)">
+          <div class="input-group">
+            <label>First Name:</label>
+            <input type="text" name="firstname" required>
+          </div>
+          <div class="input-group">
+            <label>Family Name:</label>
+            <input type="text" name="familyname" required>
+          </div>
+          <div class="input-group">
+            <label>Gender:</label>
+            <select name="gender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>City:</label>
+            <input type="text" name="city" required>
+          </div>
+          <div class="input-group">
+            <label>Country:</label>
+            <input type="text" name="country" required>
+          </div>
+          <div class="input-group">
+            <label>Email:</label>
+            <input type="email" name="email" required>
+          </div>
+          <div class="input-group">
+            <label>Password:</label>
+            <input type="password" name="password" required minlength="6">
+          </div>
+          <div class="input-group">
+            <label>Repeat Password:</label>
+            <input type="password" name="password_repeat" required minlength="6">
+          </div>
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- Feedback area for errors -->
+  <div id="feedback-area" class="error-message"></div>
+  </script>
+
+
+  <script id="profile-view" type="text/view">
+        <div class="profile-layout">
+            <nav class="tab-bar">
+                <button onclick="openTab('home')">Home</button>
+                <button onclick="openTab('browse')">Browse</button>
+                <button onclick="openTab('account')">Account</button>
+            </nav>
+            
+            <div id="home-panel" class="tab-panel">
+                <h2>Home</h2>
+                <div id="user-info"></div>
+                <textarea id="wall-input" placeholder="Write a message..."></textarea>
+                <div class="button-row">
+                    <button onclick="postToWall()">Post</button>
+                    <button onclick="refreshWall()">Refresh Wall</button>
+                </div>
+                <div id="wall-messages"></div>
+            </div>
+
+            <div id="browse-panel" class="tab-panel" style="display:none;">
+                <h2>Browse Users</h2>
+                <input type="email" id="browse-email" placeholder="User email">
+                <button onclick="browseUser()">Search</button>
+                <div id="browse-result"></div>
+            </div>
+
+            <div id="account-panel" class="tab-panel" style="display:none;">
+                <h2>Account</h2>
+                <div class="input-group">
+                    <label>Old Password</label>
+                    <input type="password" id="old-pass">
+                </div>
+                <div class="input-group">
+                    <label>New Password</label>
+                    <input type="password" id="new-pass">
+                </div>
+                <div class="input-group">
+                    <label>Repeat New Password</label>
+                    <input type="password" id="new-pass-rpt">
+                </div>
+                <button onclick="changePassword()">Change Password</button>
+                <button onclick="handleLogout()" style="background: #d9534f; margin-top: 20px;">Sign Out</button>
+                <div id="account-feedback"></div>
+            </div>
+        </div>
+    </script>
+
+</body>
+
+</html>
