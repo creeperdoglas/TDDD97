@@ -9,7 +9,6 @@ body {
 /* 1. LAYOUT CONTAINER */
 .welcome-container {
   display: flex;
-  /* Forces side-by-side */
   flex-direction: row;
   justify-content: center;
   gap: 10px;
@@ -17,7 +16,7 @@ body {
   width: 600px;
 
   margin: 50px auto;
-  /* Centered on screen */
+
 }
 
 /* 2. LEFT SIDE: LOGO */

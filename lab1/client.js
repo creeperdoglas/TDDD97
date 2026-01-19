@@ -49,7 +49,6 @@ function handleSignup(event) {
 
   if (!validateSignup(formData)) return;
 
-  // Serverstub call
   const result = serverstub.signUp(data);
 
   if (result.success) {
@@ -156,7 +155,7 @@ function postToWall() {
 }
 
 
-//step 9
+//step 9, perhaps writing helper functions for step 8 and 9 would be more perferable, will keep as is for now.
 function browseUser() {
   const email = document.getElementById("browse-email").value;
   const token = localStorage.getItem("token");
