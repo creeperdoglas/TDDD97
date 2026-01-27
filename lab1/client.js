@@ -38,7 +38,7 @@ function showFeedback(message) {
   if (el) el.textContent = message;
 }
 
-//Step 5 and 5
+//Step 4 and 5
 function handleSignup(event) {
   event.preventDefault(); // Prevent page reload
   const form = event.target;
@@ -68,7 +68,7 @@ function handleLogin(event) {
   const result = serverstub.signIn(email, password);
 
   if (result.success) {
-    localStorage.setItem("token", result.data); // Save token
+    localStorage.setItem("token", result.data); // save token
     displayView("profile-view");
     initProfileView();
   } else {
@@ -78,11 +78,11 @@ function handleLogin(event) {
 
 //step 6
 function openTab(tabName) {
-  // Hide all panels
+  // hiide all panels
   const panels = document.getElementsByClassName("tab-panel");
   for (let p of panels) p.style.display = "none";
 
-  // Show selected
+  // show selected
   document.getElementById(tabName + "-panel").style.display = "block";
 }
 
